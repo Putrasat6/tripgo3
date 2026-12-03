@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cari destinasi wisata sesuai anggaran liburanmu bersama TripGo.">
+  <title>Simulasi Anggaran | TripGo</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <nav class="nav wrap">
+    <a class="logo" href="index.html">Trip<span>Go.</span></a>
+    <button class="menu-toggle" aria-label="Buka menu">☰</button>
+
+    <div class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="destinasi.html">Destinasi</a>
+        <a href="paket.html">Paket Wisata</a>
+        <a href="itinerary.html">Itinerary</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="tentang.html">Tentang Kami</a>
+        <a href="kontak.html">Kontak</a>
+        <a href="perbandingan.html">Perbandingan</a>
+        <a href="anggaran.html">Simulasi Anggaran</a>
+      </div>
+
+    <a class="nav-cta" href="pemesanan.html">Pesan Sekarang</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="page-banner">
+    <div class="wrap">
+      <span class="kicker">PLAN YOUR TRIP SMARTER</span>
+      <h1>Simulasi Anggaran Liburan</h1>
+      <p>
+        Punya budget tertentu untuk liburan?
+        Temukan destinasi yang sesuai dengan anggaran
+        dan rencana perjalananmu.
+      </p>
+    </div>
+  </section>
+
+  <section class="section wrap">
+
+    <form class="tool-panel budget-form" id="budget-form">
+
+      <div class="section-head">
+        <div>
+          <span class="kicker">BUDGET PLANNER</span>
+          <h2>Berapa Budget Liburanmu?</h2>
+          <p class="fine">
+            Masukkan anggaran, lama liburan, dan jumlah peserta.
+            TripGo akan mencarikan rekomendasi destinasi.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <label for="budget-amount">Total anggaran liburan (Rp)</label>
+        <input
+  type="text"
+  id="budget-amount"
+  inputmode="numeric"
+  value="Rp5.000.000"
+  placeholder="Contoh: Rp5.000.000"
+  required
+>
+        <p class="fine">
+          Masukkan total dana untuk seluruh peserta.
+        </p>
+      </div>
+
+      <div class="form-row">
+
+        <div>
+          <label for="budget-days">Lama liburan (hari)</label>
+          <input
+            type="number"
+            id="budget-days"
+            min="1"
+            max="7"
+            value="3"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="budget-people">Jumlah peserta</label>
+          <input
+            type="number"
+            id="budget-people"
+            min="1"
+            max="12"
+            value="2"
+            required
+          >
+        </div>
+
+      </div>
+
+      <button class="btn primary full" type="submit">
+        Cari Destinasi Sesuai Budget
+      </button>
+
+    </form>
+
+    <div id="budget-result">
+
+      <div class="budget-placeholder">
+        <div class="budget-placeholder-icon">💰</div>
+        <h2>Rencanakan Liburanmu</h2>
+        <p>
+          Masukkan anggaran liburanmu dan temukan
+          destinasi yang sesuai dengan kemampuan budget.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap copyright">
+    © <span class="year"></span> TripGo.
+    Website simulasi untuk proyek pembelajaran.
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="modal-backdrop" id="modal" aria-hidden="true">
+  <section class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modal-close" aria-label="Tutup">×</button>
+    <div id="modal-content"></div>
+  </section>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+<script src="js/anggaran.js"></script>
+
+</body>
+</html>

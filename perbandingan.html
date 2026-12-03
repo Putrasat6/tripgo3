@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bandingkan destinasi wisata dan estimasi biaya liburan bersama TripGo.">
+  <title>Perbandingan Destinasi | TripGo</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <nav class="nav wrap">
+    <a class="logo" href="index.html">Trip<span>Go.</span></a>
+    <button class="menu-toggle" aria-label="Buka menu">☰</button>
+
+    <div class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="destinasi.html">Destinasi</a>
+        <a href="paket.html">Paket Wisata</a>
+        <a href="itinerary.html">Itinerary</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="tentang.html">Tentang Kami</a>
+        <a href="kontak.html">Kontak</a>
+        <a href="perbandingan.html">Perbandingan</a>
+        <a href="anggaran.html">Simulasi Anggaran</a>
+      </div>
+
+    <a class="nav-cta" href="pemesanan.html">Pesan Sekarang</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HEADER HALAMAN -->
+  <section class="page-banner">
+    <div class="wrap">
+      <span class="kicker">TEMUKAN DESTINASI TERBAIK</span>
+
+      <h1>Bandingkan Destinasi</h1>
+
+      <p>
+        Masih bingung menentukan tujuan liburan?
+        Bandingkan dua destinasi dan temukan pilihan
+        yang paling sesuai dengan rencana perjalananmu.
+      </p>
+    </div>
+  </section>
+
+  <!-- FORM PERBANDINGAN -->
+  <section class="section wrap">
+
+    <div class="tool-panel comparison-form">
+
+      <div class="section-head">
+        <div>
+          <span class="kicker">DESTINATION COMPARISON</span>
+
+          <h2>Pilih Destinasi Favoritmu</h2>
+
+          <p class="fine">
+            Tentukan dua destinasi yang ingin kamu bandingkan.
+            Atur juga lama liburan dan jumlah peserta.
+          </p>
+        </div>
+      </div>
+
+      <div class="form-row">
+
+        <div>
+          <label for="compare-one">
+            Destinasi Pertama
+          </label>
+
+          <select id="compare-one" required></select>
+        </div>
+
+        <div>
+          <label for="compare-two">
+            Destinasi Kedua
+          </label>
+
+          <select id="compare-two" required></select>
+        </div>
+
+      </div>
+
+      <div class="form-row">
+
+        <div>
+          <label for="compare-days">
+            Lama Liburan (Hari)
+          </label>
+
+          <input
+            type="number"
+            id="compare-days"
+            min="1"
+            max="7"
+            value="3"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="compare-people">
+            Jumlah Peserta
+          </label>
+
+          <input
+            type="number"
+            id="compare-people"
+            min="1"
+            max="12"
+            value="2"
+            required
+          >
+        </div>
+
+      </div>
+
+      <button
+        class="btn primary full"
+        id="compare-button"
+        type="button"
+      >
+        Bandingkan Destinasi
+      </button>
+
+    </div>
+
+    <!-- HASIL PERBANDINGAN -->
+    <div id="comparison-result">
+
+      <div class="comparison-placeholder">
+        <div class="comparison-placeholder-icon">✈️</div>
+
+        <h2>Siap Membandingkan Liburanmu?</h2>
+
+        <p>
+          Pilih dua destinasi di atas, lalu klik tombol
+          Bandingkan Destinasi untuk melihat hasilnya.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap copyright">
+    © <span class="year"></span> TripGo.
+    Website simulasi untuk proyek pembelajaran.
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status"></div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal" aria-hidden="true">
+
+  <section
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+
+    <button
+      class="modal-close"
+      id="modal-close"
+      aria-label="Tutup"
+    >
+      ×
+    </button>
+
+    <div id="modal-content"></div>
+
+  </section>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+<script src="js/perbandingan.js"></script>
+
+</body>
+</html>

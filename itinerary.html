@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rencana Perjalanan | TripGo</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <nav class="nav wrap">
+    <a class="logo" href="index.html">Trip<span>Go.</span></a>
+    <button class="menu-toggle" aria-label="Buka menu">☰</button>
+
+    <div class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="destinasi.html">Destinasi</a>
+        <a href="paket.html">Paket Wisata</a>
+        <a href="itinerary.html">Itinerary</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="tentang.html">Tentang Kami</a>
+        <a href="kontak.html">Kontak</a>
+        <a href="perbandingan.html">Perbandingan</a>
+        <a href="anggaran.html">Simulasi Anggaran</a>
+      </div>
+
+    <a class="nav-cta" href="pemesanan.html">Pesan Sekarang</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-banner">
+    <div class="wrap">
+      <span class="kicker">LIBURAN SESUAI GAYA KAMU</span>
+      <h1>Rencanakan Trip Impianmu</h1>
+      <p>
+        Pilih destinasi, tempat wisata, dan gaya perjalanan.
+        TripGo akan menyusun rencana perjalanan serta estimasi biayanya.
+      </p>
+    </div>
+  </section>
+
+  <section class="section wrap">
+
+    <form class="tool-panel itinerary-form" id="itinerary-form">
+
+      <div class="section-head">
+        <div>
+          <span class="kicker">TRIP PLANNER</span>
+          <h2>Mulai dari Preferensimu</h2>
+          <p class="fine">
+            Tentukan destinasi, durasi, jumlah peserta,
+            dan jenis tempat wisata yang kamu sukai.
+          </p>
+        </div>
+      </div>
+
+      <label for="itinerary-destination">
+        Destinasi yang ingin dikunjungi
+      </label>
+      <select id="itinerary-destination" required></select>
+
+      <div class="form-row">
+        <div>
+          <label for="itinerary-days">Lama liburan (hari)</label>
+          <input
+            id="itinerary-days"
+            type="number"
+            min="1"
+            max="7"
+            value="2"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="itinerary-people">Jumlah peserta</label>
+          <input
+            id="itinerary-people"
+            type="number"
+            min="1"
+            max="12"
+            value="2"
+            required
+          >
+        </div>
+      </div>
+
+      <!-- PILIHAN GAYA PERJALANAN -->
+      <div class="pace-selection">
+        <label for="itinerary-pace">Gaya perjalanan</label>
+
+        <select id="itinerary-pace">
+          <option value="santai">
+            Santai - 2 tempat per hari
+          </option>
+
+          <option value="seimbang" selected>
+            Seimbang - 3 tempat per hari
+          </option>
+
+          <option value="padat">
+            Padat - 4 tempat per hari
+          </option>
+        </select>
+
+        <p class="fine">
+          Pilih jumlah aktivitas yang sesuai dengan
+          waktu liburanmu.
+        </p>
+      </div>
+
+      <!-- PILIHAN MINAT WISATA -->
+      <fieldset class="interest-field">
+        <legend>
+          Tempat seperti apa yang ingin kamu kunjungi?
+        </legend>
+
+        <p class="fine">
+          Boleh pilih lebih dari satu. Jika tidak memilih,
+          TripGo akan memberikan rekomendasi campuran.
+        </p>
+
+        <div class="interest-grid">
+
+          <label>
+            <input type="checkbox" name="interest" value="Pantai">
+            <span>🏖️ Pantai</span>
+          </label>
+
+          <label>
+            <input type="checkbox" name="interest" value="Candi">
+            <span>🏛️ Candi</span>
+          </label>
+
+          <label>
+            <input type="checkbox" name="interest" value="Cafe">
+            <span>☕ Cafe</span>
+          </label>
+
+          <label>
+            <input type="checkbox" name="interest" value="Alam">
+            <span>🌿 Alam</span>
+          </label>
+
+          <label>
+            <input type="checkbox" name="interest" value="Budaya/Sejarah">
+            <span>🎭 Budaya / Sejarah</span>
+          </label>
+
+          <label>
+            <input type="checkbox" name="interest" value="Museum">
+            <span>🖼️ Museum</span>
+          </label>
+
+          <label>
+            <input type="checkbox" name="interest" value="Kuliner">
+            <span>🍜 Kuliner</span>
+          </label>
+
+          <label>
+            <input type="checkbox" name="interest" value="Kota/Belanja">
+            <span>🛍️ Kota / Belanja</span>
+          </label>
+
+        </div>
+      </fieldset>
+
+      <button class="btn primary full" type="submit">
+        Buat Rencana & Hitung Biaya
+      </button>
+
+    </form>
+
+    <!-- HASIL RENCANA PERJALANAN -->
+    <div id="itinerary-result"></div>
+
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap copyright">
+    © <span class="year"></span> TripGo.
+    Website simulasi untuk proyek pembelajaran.
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="modal-backdrop" id="modal" aria-hidden="true">
+  <section
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <button class="modal-close" id="modal-close" aria-label="Tutup">
+      ×
+    </button>
+
+    <div id="modal-content"></div>
+  </section>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
